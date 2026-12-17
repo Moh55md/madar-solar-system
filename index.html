@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدار | رحلة تفاعلية في المجموعة الشمسية والفضاء</title>
+<meta name="description" content="موقع عربي تفاعلي عن الفضاء: الشمس والكواكب الثمانية والأقمار والكواكب القزمة، محاكاة حية للمدارات، حاسبة الوزن والعمر، تاريخ استكشاف الفضاء، وأسماء النجوم العربية.">
+<meta name="theme-color" content="#03040a">
+<meta property="og:title" content="مدار | رحلة في المجموعة الشمسية">
+<meta property="og:description" content="كل كوكب، كل قمر، وكل رحلة… بتجربة تفاعلية مبهرة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb347'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5' fill='none' stroke='%2300d4ff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="nebula"></div>
+<div id="bar"></div>
+
+<header class="nav">
+  <a href="#top" class="logo"><span class="orb"><i></i><b></b></span>مدار</a>
+  <ul id="menu">
+    <li><a href="#orrery">المدار الحي</a></li>
+    <li><a href="#sun">الشمس</a></li>
+    <li><a href="#planets">الكواكب</a></li>
+    <li><a href="#light">سرعة الضوء</a></li>
+    <li><a href="#calc">وزنك وعمرك</a></li>
+    <li><a href="#moons">الأقمار</a></li>
+    <li><a href="#explore">الاستكشاف</a></li>
+    <li><a href="#stars">نجوم عربية</a></li>
+    <li><a href="#quiz">اختبار</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="القائمة">☰</button>
+</header>
+
+<nav class="pnav" id="pnav"></nav>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="sunbig" id="sunbig"><div class="core"></div><canvas id="flare"></canvas></div>
+  <div class="wrap">
+    <span class="kick">A JOURNEY THROUGH THE SOLAR SYSTEM</span>
+    <h1 id="htitle">مدار</h1>
+    <div class="sub">رحلة إلى <em>8 كواكب</em> ونجم واحد… ومليارات الأسرار</div>
+    <p class="lead">من نار الشمس إلى جليد نبتون: اكتشف كل كوكب عن قرب، وشغّل المجموعة الشمسية بيدك، واعرف وزنك على المشتري، واركب شعاع ضوء، وتعرّف على نجوم سمّاها العرب قبل ألف سنة.</p>
+    <div class="ctas"><a href="#orrery" class="btn p">انطلق في الرحلة ↓</a><a href="#planets" class="btn g">استكشف الكواكب</a></div>
+  </div>
+  <div class="scrollhint">SCROLL<i></i></div>
+</section>
+
+<section id="orrery">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">LIVE ORRERY</span><h2 class="t">المجموعة الشمسية <em>تتحرك قدامك</em></h2><p class="lead">محاكاة حية للكواكب وهي تدور حول الشمس. اسحب لتغيير زاوية الرؤية، وتحكّم بالسرعة، واضغط على أي كوكب لتنتقل له. (المسافات والأحجام مصغّرة لتظهر كلها في الشاشة.)</p></div>
+    <div class="box glass rv">
+      <canvas id="orrCv"></canvas>
+      <div class="otip" id="otip"></div>
+      <div class="ctrl"><button class="chip on" id="playBtn">⏸ إيقاف</button><label>السرعة</label><input type="range" id="spd" min="1" max="200" value="40"><button class="chip" id="lblBtn">إخفاء الأسماء</button><span class="date" id="odate"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sun">
+  <div class="wrap">
+    <div class="sunball rv"></div>
+    <div class="rv">
+      <span class="kick">OUR STAR</span>
+      <h2 class="t">الشمس: <em>قلب كل شيء</em></h2>
+      <p class="lead" id="suntext"></p>
+      <div class="sungrid" id="sungrid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="planets" style="padding-bottom:0">
+  <div class="wrap"><div class="head rv"><span class="kick">THE EIGHT PLANETS</span><h2 class="t">الكواكب الثمانية <em>عن قرب</em></h2><p class="lead">مرّر لتنتقل من كوكب لكوكب: من عطارد اللاهب إلى نبتون المتجمّد.</p></div></div>
+</section>
+<div id="plist"></div>
+
+<section id="sizes">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">TO SCALE</span><h2 class="t">الأحجام <em>بمقياس حقيقي</em></h2><p class="lead">كل الكواكب بنفس المقياس جنب طرف الشمس. لاحظ كم الأرض صغيرة جنب المشتري… والمشتري نفسه صغير جنب الشمس.</p></div>
+    <div class="sizes glass rv" id="szbox"><div class="sunedge"></div></div>
+  </div>
+</section>
+
+<section id="light">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">RIDE A BEAM OF LIGHT</span><h2 class="t">اركب <em>شعاع ضوء</em> من الشمس</h2><p class="lead">الضوء أسرع شيء في الكون: نحو 300 ألف كم في الثانية. اضغط «انطلق» وشوف كم يحتاج ليوصل كل كوكب (الرحلة مسرّعة 600 مرة).</p></div>
+    <div class="beam glass rv">
+      <div class="beamclock"><button class="btn p" id="beamGo">انطلق ⚡</button><div><div style="color:var(--mut);font-size:14px">الزمن الحقيقي اللي قطعه الضوء</div><div class="big" id="beamT">0 دقيقة</div></div></div>
+      <div class="track" id="track"><div class="line"></div><div class="photon" id="photon"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">CALCULATORS</span><h2 class="t">كم <em>وزنك وعمرك</em> على الكواكب؟</h2></div>
+    <div class="calcs">
+      <div class="calc glass rv"><h3>وزنك على الكواكب</h3><p class="lead" style="font-size:15px">الكتلة ما تتغير، لكن الجاذبية تختلف فيتغير «وزنك».</p><div class="in"><input id="wIn" type="number" value="70" min="1" max="500"><span style="color:var(--mut)">كجم على الأرض</span></div><div class="cres" id="wRes"></div></div>
+      <div class="calc glass rv"><h3>عمرك على الكواكب</h3><p class="lead" style="font-size:15px">السنة = دورة كاملة حول الشمس، وكل كوكب له سنته.</p><div class="in"><input id="aIn" type="number" value="25" min="1" max="120"><span style="color:var(--mut)">سنة أرضية</span></div><div class="cres" id="aRes"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="moons">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">MOONS</span><h2 class="t">أقمار <em>تستحق رحلة</em></h2><p class="lead">في المجموعة الشمسية مئات الأقمار، وهذي أغربها وأجملها.</p></div>
+    <div class="moons" id="moonsG"></div>
+  </div>
+</section>
+
+<section id="dwarfs" style="overflow:hidden">
+  <div class="comet"></div>
+  <div class="wrap">
+    <div class="head rv"><span class="kick">DWARF PLANETS & BEYOND</span><h2 class="t">الكواكب القزمة <em>وأطراف المجموعة</em></h2></div>
+    <div class="dw" id="dwG"></div>
+    <div class="smalls" id="smG"></div>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">EXPLORATION</span><h2 class="t">قصة <em>استكشاف الفضاء</em></h2><p class="lead">من رصد الصوفي لمجرة أندروميدا قبل أكثر من ألف سنة، إلى عودة البشر للقمر في 2026.</p></div>
+    <div class="tl" id="tl"><div class="ln"><i id="tlfill"></i></div><svg class="rocket" id="rocket" viewBox="0 0 34 52"><path d="M17 2 C 27 12 27 30 23 40 H11 C7 30 7 12 17 2Z" fill="#e8ecff"/><circle cx="17" cy="20" r="4.5" fill="#00d4ff"/><path d="M11 32 L4 44 L11 41Z M23 32 L30 44 L23 41Z" fill="#ff4fa0"/><path d="M13 41 Q17 54 21 41Z" fill="#ffb347"><animate attributeName="d" values="M13 41 Q17 54 21 41Z;M13 41 Q17 49 21 41Z;M13 41 Q17 54 21 41Z" dur=".3s" repeatCount="indefinite"/></path></svg></div>
+  </div>
+</section>
+
+<section id="stars">
+  <div class="wrap">
+    <div class="head rv"><span class="kick">ARABIC STAR NAMES</span><h2 class="t">نجوم <em>بأسماء عربية</em></h2><p class="lead">مئات النجوم في الخرائط العالمية تحمل أسماء عربية حتى اليوم. هذي كوكبة الجبار: مرّر على أي نجم لتعرف اسمه.</p></div>
+    <div class="stars-wrap">
+      <canvas id="orion" class="glass rv"></canvas>
+      <div class="snames rv" id="snames"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cosmos">
+  <div class="stick">
+    <div class="galaxy" id="galaxy"></div>
+    <div id="cosmoSteps"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="head rv" style="text-align:center"><span class="kick">QUIZ</span><h2 class="t">اختبر <em>معلوماتك الفضائية</em></h2></div>
+    <div class="quiz glass rv" id="qbox"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#top" class="logo"><span class="orb"><i></i><b></b></span>مدار</a><p style="margin-top:12px">موقع عربي تفاعلي عن المجموعة الشمسية والفضاء. الكواكب في الموقع مرسومة برمجياً بالكامل. أعداد الأقمار محدّثة حتى أبريل 2026 وتتغير باستمرار مع الاكتشافات الجديدة.</p></div>
+    <div><h5>المصادر</h5><ul id="srcs"></ul></div>
+  </div>
+  <div class="credit">تصميم وتطوير <b>محمد حسين</b> · مصمم مواقع · <a href="https://github.com/Moh55md" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

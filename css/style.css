@@ -1,0 +1,303 @@
+@import url("../fonts/tajawal.css");
+:root{--bg:#03040a;--tx:#eef1ff;--mut:#9aa3c7;--line:rgba(160,175,255,.14);--card:rgba(14,18,40,.55);--sun:#ffb347;--neb1:#7b5cff;--neb2:#00d4ff;--neb3:#ff4fa0;--gold:#ffd27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.85;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 30%,rgba(123,92,255,.16),transparent 70%),radial-gradient(35% 28% at 80% 65%,rgba(0,212,255,.10),transparent 70%),radial-gradient(30% 25% at 60% 15%,rgba(255,79,160,.09),transparent 70%);animation:drift 40s ease-in-out infinite alternate}
+main,header,footer{position:relative;z-index:2}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--neb3),var(--neb1),var(--neb2));box-shadow:0 0 14px var(--neb2)}
+
+/* ===== الهيدر ===== */
+header.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1200px,94vw);display:flex;align-items:center;gap:18px;padding:10px 18px;border-radius:99px;background:rgba(8,10,24,.55);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.logo .orb{width:34px;height:34px;position:relative}
+.logo .orb i{position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#ffb347 45%,#ff6a00);box-shadow:0 0 16px #ffb347}
+.logo .orb b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(160,190,255,.55);animation:spin 6s linear infinite}
+.logo .orb b::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:#5fb8ff;box-shadow:0 0 8px #5fb8ff}
+.nav ul{display:flex;gap:2px;list-style:none;margin-inline-start:auto}
+.nav ul a{text-decoration:none;color:var(--mut);padding:7px 13px;border-radius:99px;font-size:15px;font-weight:500;transition:.25s;display:block}
+.nav ul a:hover,.nav ul a.on{color:#fff;background:rgba(123,92,255,.2)}
+.burger{display:none;margin-inline-start:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+/* ===== عام ===== */
+section{padding:130px 0;position:relative}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.kick{font-size:13px;letter-spacing:.35em;color:var(--neb2);direction:ltr;display:inline-flex;align-items:center;gap:12px}
+.kick::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--neb2))}
+h2.t{font-size:clamp(36px,5.2vw,66px);font-weight:800;line-height:1.15;margin:12px 0 16px}
+h2.t em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--neb3) 45%,var(--neb1) 75%,var(--neb2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px;max-width:740px}
+.head{margin-bottom:60px}
+.rv{opacity:0;transform:translateY(44px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.glass{background:linear-gradient(180deg,rgba(22,26,58,.6),rgba(10,12,30,.6));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(8px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .3s;color:#fff}
+.btn.p{background:linear-gradient(90deg,#ff8a3d,#ff4fa0);box-shadow:0 12px 40px -10px #ff6a3d}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 18px 50px -8px #ff4fa0}
+.btn.g{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
+.btn.g:hover{border-color:var(--neb2)}
+.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mut);padding:8px 18px;border-radius:99px;font-family:inherit;font-size:15px;cursor:pointer;transition:.25s}
+.chip.on,.chip:hover{color:#fff;border-color:var(--neb1);background:rgba(123,92,255,.2)}
+
+/* ===== الهيرو ===== */
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:110px}
+.hero .wrap{position:relative;z-index:3}
+.hero h1{font-size:clamp(70px,13vw,190px);font-weight:800;line-height:.95;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 30%,#b9c3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(123,92,255,.45))}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) scale(.9);filter:blur(10px);transition:1.2s cubic-bezier(.2,.8,.2,1)}
+.hero.go h1 span{opacity:1;transform:none;filter:none}
+.hero .sub{font-size:clamp(22px,2.6vw,32px);font-weight:700;margin:16px 0 8px}
+.hero .sub em{font-style:normal;color:var(--gold)}
+.hero p.lead{margin-bottom:34px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.sunbig{position:absolute;left:-18vw;top:50%;width:62vw;max-width:900px;aspect-ratio:1;transform:translateY(-50%);z-index:1;pointer-events:none}
+.sunbig .core{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 60% 40%,#fff6d8 0%,#ffd27a 18%,#ff9a3c 45%,#ff5a1a 75%,#b72a00 100%);box-shadow:0 0 80px 20px rgba(255,140,40,.55),0 0 220px 80px rgba(255,90,20,.25);animation:sunp 6s ease-in-out infinite}
+.sunbig .core::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 40% 60%,rgba(255,255,255,.08) 0 2px,transparent 2px 9px);mix-blend-mode:overlay;animation:spin 120s linear infinite}
+.sunbig canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit-deco{position:absolute;border:1px solid rgba(160,190,255,.14);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(72deg)}
+.scrollhint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:13px;letter-spacing:.3em;direction:ltr;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint i{width:2px;height:40px;background:linear-gradient(var(--neb2),transparent);animation:drop 2s ease-in-out infinite}
+
+/* ===== المدار الحي ===== */
+#orrery .box{position:relative;height:min(78vh,760px);border-radius:30px;overflow:hidden}
+#orrCv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#orrCv:active{cursor:grabbing}
+.ctrl{position:absolute;bottom:18px;right:18px;left:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-radius:18px;background:rgba(6,8,20,.7);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.ctrl label{color:var(--mut);font-size:14px}
+.ctrl input[type=range]{width:180px;accent-color:#ff8a3d}
+.ctrl .date{margin-inline-start:auto;font-size:15px;color:var(--gold);font-weight:700}
+.otip{position:absolute;padding:8px 14px;border-radius:12px;background:rgba(6,8,20,.85);border:1px solid var(--line);font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+
+/* ===== الكواكب ===== */
+.pnav{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;opacity:0;transition:.4s;pointer-events:none}
+.pnav.show{opacity:1;pointer-events:auto}
+.pnav a{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);display:block;position:relative;transition:.3s}
+.pnav a.on{background:var(--c);box-shadow:0 0 14px var(--c);transform:scale(1.4)}
+.pnav a span{position:absolute;left:22px;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap;opacity:0;transition:.3s;background:rgba(6,8,20,.8);padding:2px 10px;border-radius:8px}
+.pnav a:hover span,.pnav a.on span{opacity:1}
+.planet-sec{min-height:100vh;display:flex;align-items:center;padding:110px 0}
+.planet-sec .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.pstage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.pstage .halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 62%);opacity:.22;filter:blur(30px)}
+.globe{--s:66%;position:relative;width:var(--s);aspect-ratio:1;border-radius:50%;background-repeat:repeat-x;background-size:200% 100%;animation:rot var(--spd,40s) linear infinite;box-shadow:0 0 60px -6px var(--c),0 0 160px -40px var(--c);transform:rotate(var(--tilt,0deg));transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
+.globe::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.28),transparent 38%),radial-gradient(circle at 70% 70%,rgba(0,0,0,.92),rgba(0,0,0,.35) 48%,transparent 68%);z-index:2}
+.globe::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:inset 8px 6px 28px -6px color-mix(in srgb,var(--c) 70%,#fff),inset -30px -24px 50px rgba(0,0,0,.7);z-index:3}
+.globe .clouds{position:absolute;inset:0;border-radius:50%;background-size:200% 100%;animation:rot var(--cspd,28s) linear infinite;z-index:1;opacity:.85}
+.planet-sec .globe{opacity:0;transform:scale(.6) rotate(var(--tilt,0deg)) translateX(-60px)}
+.planet-sec.in .globe{opacity:1;transform:scale(1) rotate(var(--tilt,0deg))}
+.ring{position:absolute;width:150%;height:150%;left:-25%;top:-25%;border-radius:50%;pointer-events:none;transform:rotateX(76deg);background:radial-gradient(circle,transparent 39%,rgba(230,205,150,.0) 39.5%,rgba(230,205,150,.55) 41%,rgba(200,170,120,.25) 44%,rgba(240,220,170,.65) 46%,rgba(190,160,110,.2) 48.5%,rgba(230,210,160,.5) 50%,transparent 50.5%)}
+.ringwrap{position:absolute;inset:0;transform-style:preserve-3d;perspective:900px;z-index:4;pointer-events:none}
+.ringwrap.back{z-index:0}
+.ringwrap.front{clip-path:inset(50% 0 0 0)}
+.ring.thin{background:radial-gradient(circle,transparent 44%,rgba(170,230,255,.35) 44.6%,transparent 45.4%,transparent 47%,rgba(170,230,255,.25) 47.4%,transparent 48%)}
+.pinfo .type{display:inline-block;font-size:13px;padding:4px 14px;border-radius:99px;border:1px solid var(--c);color:var(--c);margin-bottom:6px}
+.pinfo h3{font-size:clamp(48px,6.5vw,92px);font-weight:800;line-height:1;margin:4px 0}
+.pinfo h3 small{display:block;font-size:15px;letter-spacing:.5em;color:var(--mut);margin-top:10px;direction:ltr;text-align:right;font-weight:500}
+.pinfo .desc{font-size:19px;color:#cfd5f2;margin:20px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.st{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);transition:.3s}
+.st:hover{border-color:var(--c);transform:translateY(-3px)}
+.st b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.st span{font-size:18px;font-weight:800}
+.facts li{list-style:none;padding:10px 0 10px 0;padding-inline-start:30px;position:relative;color:#d7dcf5;font-size:16.5px;border-top:1px dashed var(--line)}
+.facts li::before{content:"✦";position:absolute;right:0;color:var(--c);text-shadow:0 0 10px var(--c)}
+.atm{margin-top:14px;font-size:15px;color:var(--mut)}
+.atm b{color:#fff}
+.vsearth{margin-top:18px;display:flex;align-items:center;gap:16px;font-size:14px;color:var(--mut)}
+.vsearth .dots{display:flex;align-items:flex-end;gap:10px}
+.vsearth .dots i{display:block;border-radius:50%}
+
+/* ===== الشمس ===== */
+#sun .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.sunball{width:min(460px,80vw);aspect-ratio:1;border-radius:50%;margin:auto;background:radial-gradient(circle at 40% 38%,#fff8de,#ffd27a 22%,#ff9a3c 50%,#ff4d0d 80%,#a82400);box-shadow:0 0 90px 30px rgba(255,140,40,.5),0 0 260px 90px rgba(255,80,20,.22);position:relative;animation:sunp 5s ease-in-out infinite}
+.sunball::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,170,60,.35),transparent 12%,rgba(255,120,40,.3) 25%,transparent 33%,rgba(255,190,80,.3) 50%,transparent 60%,rgba(255,130,50,.3) 75%,transparent 85%);filter:blur(18px);animation:spin 30s linear infinite;z-index:-1}
+.sungrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.sungrid div{padding:16px;border-radius:16px;background:rgba(255,140,40,.06);border:1px solid rgba(255,160,60,.25)}
+.sungrid b{display:block;font-size:13px;color:#ffc58a;font-weight:500}
+.sungrid span{font-size:21px;font-weight:800}
+.sungrid small{display:block;color:var(--mut);font-size:13px}
+
+/* ===== المقارنة بالحجم ===== */
+.sizes{position:relative;overflow:hidden;min-height:400px;padding:0}
+.sizes .sunedge{position:absolute;right:-1811px;top:50%;width:1991px;height:1991px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 30% 50%,#fff1c4,#ffc35a 25%,#ff7a1a 60%,#b72a00);box-shadow:0 0 120px 30px rgba(255,140,40,.45)}
+.szrow{position:relative;z-index:2;display:flex;align-items:center;gap:22px;padding:40px 220px 40px 30px;overflow-x:auto;min-height:400px;scrollbar-width:thin}
+.szp{display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0;position:relative;z-index:2;cursor:pointer}
+.szp .b{border-radius:50%;background-size:200% 100%;animation:rot 30s linear infinite;box-shadow:inset -12px -8px 24px rgba(0,0,0,.75),0 0 30px -4px var(--c);transition:transform .4s}
+.szp:hover .b{transform:scale(1.12)}
+.szp span{font-size:15px;font-weight:700;white-space:nowrap}
+.szp small{font-size:12px;color:var(--mut)}
+
+/* ===== شعاع الضوء ===== */
+.beam{padding:34px}
+.track{position:relative;height:130px;margin:30px 0 10px}
+.track .line{position:absolute;top:62px;left:0;right:0;height:2px;background:linear-gradient(270deg,rgba(255,210,122,.6),rgba(91,124,255,.3))}
+.track .pp{position:absolute;top:42px;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.track .pp i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);margin-top:12px;transition:.3s}
+.track .pp.hit i{transform:scale(1.8);box-shadow:0 0 30px 6px var(--c)}
+.track .pp span{font-size:13px;color:var(--mut);white-space:nowrap;margin-top:6px}
+.track .pp em{font-style:normal;font-size:12px;color:var(--gold);opacity:0;transition:.3s;white-space:nowrap}
+.track .pp.hit em{opacity:1}
+.photon{position:absolute;top:54px;right:0;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 20px 8px #ffe9a8,0 0 60px 20px rgba(255,210,122,.6);transform:translateX(50%);opacity:0}
+.photon::after{content:"";position:absolute;left:18px;top:7px;width:120px;height:4px;background:linear-gradient(90deg,rgba(255,233,168,.9),transparent);border-radius:4px;left:auto;right:18px;background:linear-gradient(270deg,rgba(255,233,168,.9),transparent)}
+.beamclock{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.beamclock .big{font-size:44px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;min-width:240px}
+
+/* ===== الحاسبات ===== */
+.calcs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.calc{padding:30px}
+.calc h3{font-size:26px}
+.calc .in{display:flex;gap:12px;align-items:center;margin:16px 0 20px;flex-wrap:wrap}
+.calc input{width:150px;padding:14px 18px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;font-family:inherit;font-size:22px;font-weight:800;outline:none;text-align:center}
+.calc input:focus{border-color:var(--neb1);box-shadow:0 0 0 4px rgba(123,92,255,.2)}
+.cres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cr{padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.cr i{width:30px;height:30px;border-radius:50%;flex-shrink:0;background-size:200% 100%;box-shadow:inset -6px -4px 10px rgba(0,0,0,.7)}
+.cr b{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.cr span{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ===== الأقمار ===== */
+.moons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.moon{padding:26px;text-align:center;transition:.35s}
+.moon:hover{transform:translateY(-8px);border-color:rgba(160,190,255,.4)}
+.moon .b{width:110px;height:110px;border-radius:50%;margin:0 auto 16px;background-size:200% 100%;animation:rot 26s linear infinite;box-shadow:inset -18px -12px 26px rgba(0,0,0,.8),0 0 40px -6px rgba(180,200,255,.35)}
+.moon h4{font-size:22px}
+.moon small{color:var(--neb2);font-size:13px}
+.moon p{color:var(--mut);font-size:15px;margin-top:8px}
+
+/* ===== الكواكب القزمة ===== */
+.dw{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:30px}
+.dwc{padding:24px;transition:.35s}
+.dwc:hover{transform:translateY(-6px)}
+.dwc .b{width:80px;height:80px;border-radius:50%;background-size:200% 100%;animation:rot 30s linear infinite;box-shadow:inset -12px -8px 18px rgba(0,0,0,.8);margin-bottom:14px}
+.dwc .b.egg{width:100px;height:66px}
+.dwc h4{font-size:21px}.dwc small{color:var(--gold)}
+.dwc p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sm{padding:22px;border-inline-start:3px solid var(--neb2)}
+.sm b{font-size:19px;display:block;margin-bottom:6px}
+.sm span{color:var(--mut);font-size:15px}
+.comet{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px #bfe9ff;top:10%;right:-10%;animation:comet 9s linear infinite;z-index:1}
+.comet::after{content:"";position:absolute;top:2px;left:4px;width:260px;height:3px;background:linear-gradient(90deg,rgba(191,233,255,.85),transparent);transform-origin:left;border-radius:3px}
+
+/* ===== التايملاين ===== */
+.tl{position:relative;padding:10px 0}
+.tl .ln{position:absolute;top:0;bottom:0;right:50%;width:2px;background:var(--line);transform:translateX(50%)}
+.tl .ln i{position:absolute;top:0;left:0;right:0;height:0;background:linear-gradient(180deg,var(--gold),var(--neb3),var(--neb1),var(--neb2));box-shadow:0 0 14px var(--neb1)}
+.tl .rocket{position:absolute;right:50%;transform:translate(50%,-50%) rotate(180deg);font-size:0;width:34px;height:52px;z-index:3;top:0}
+.ev{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-bottom:40px}
+.ev .dot{grid-column:2;grid-row:1;width:18px;height:18px;border-radius:50%;margin:auto;border:3px solid var(--line);background:var(--bg);transition:.5s;position:relative;z-index:2}
+.ev.in .dot{border-color:var(--neb2);box-shadow:0 0 0 6px rgba(0,212,255,.12),0 0 18px var(--neb2)}
+.ev.hl.in .dot{border-color:var(--gold);box-shadow:0 0 0 6px rgba(255,210,122,.15),0 0 22px var(--gold)}
+.ev .c{padding:22px 24px;transition:1s cubic-bezier(.2,.8,.2,1);opacity:0}
+.ev:nth-child(odd) .c{grid-column:1;grid-row:1;transform:translateX(70px)}
+.ev:nth-child(even) .c{grid-column:3;grid-row:1;transform:translateX(-70px)}
+.ev.in .c{opacity:1;transform:none}
+.ev .y{font-size:32px;font-weight:800;color:var(--neb2);line-height:1}
+.ev.hl .y{color:var(--gold);text-shadow:0 0 24px rgba(255,210,122,.45)}
+.ev h4{font-size:21px;margin:6px 0 4px}
+.ev p{color:var(--mut);font-size:15.5px}
+.ev.hl .c{border-color:rgba(255,210,122,.35)}
+
+/* ===== نجوم عربية ===== */
+.stars-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+#orion{width:100%;aspect-ratio:1;border-radius:30px}
+.snames{display:grid;gap:10px}
+.sn{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:.3s;cursor:default}
+.sn:hover,.sn.on{border-color:var(--gold);background:rgba(255,210,122,.06)}
+.sn b{font-size:20px;color:var(--gold);grid-row:span 2;align-self:center;min-width:120px}
+.sn span{font-size:13px;color:var(--mut);direction:ltr;text-align:right;letter-spacing:.1em}
+.sn p{font-size:14.5px;color:#cfd5f2}
+
+/* ===== الكون ===== */
+#cosmos{height:360vh;padding:0}
+#cosmos .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.zoomrings{position:absolute;inset:0;display:grid;place-items:center}
+.zr{position:absolute;border-radius:50%;border:1px solid rgba(160,190,255,.25);display:grid;place-items:center;transition:opacity .3s}
+.zr span{position:absolute;top:-14px;background:var(--bg);padding:0 12px;font-size:14px;color:var(--mut);white-space:nowrap}
+.galaxy{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(180,160,255,.35),transparent 20%,rgba(120,200,255,.3) 35%,transparent 50%,rgba(255,170,220,.3) 70%,transparent 85%);filter:blur(6px);mask:radial-gradient(circle,#000 10%,rgba(0,0,0,.6) 40%,transparent 70%);animation:spin 60s linear infinite}
+.galaxy::after{content:"";position:absolute;inset:42%;border-radius:50%;background:radial-gradient(circle,#fff5d8,rgba(255,220,160,.4) 50%,transparent 70%);filter:blur(4px)}
+.cosmo-card{position:relative;z-index:3;text-align:center;max-width:720px;padding:40px}
+.cosmo-card .v{font-size:clamp(44px,7vw,96px);font-weight:800;line-height:1.1;background:linear-gradient(90deg,var(--gold),var(--neb3),var(--neb2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cosmo-card h3{font-size:28px;margin-bottom:6px}
+.cosmo-card p{color:var(--mut);font-size:18px}
+.cosmo-step{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .6s,transform .6s;transform:scale(.92)}
+.cosmo-step.on{opacity:1;transform:none}
+
+/* ===== الاختبار ===== */
+.quiz{max-width:780px;margin:0 auto;padding:40px;text-align:center}
+.qbar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:24px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--neb3));transition:width .5s}
+.qn{font-size:14px;color:var(--neb2);letter-spacing:.2em;direction:ltr}
+.qq{font-size:28px;font-weight:800;margin:10px 0 26px;line-height:1.4}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qo button{padding:18px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:#fff;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;transition:.2s}
+.qo button:hover:not(:disabled){border-color:var(--neb1);transform:translateY(-3px)}
+.qo .ok{border-color:#3ddc97!important;background:rgba(61,220,151,.15)!important}
+.qo .no{border-color:#ff4f7a!important;background:rgba(255,79,122,.13)!important;animation:shake .4s}
+.qe{min-height:30px;margin-top:18px;color:var(--mut)}
+.big{font-size:96px;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--neb3));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+
+footer{padding:70px 0 40px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(123,92,255,.07))}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+footer p,footer li{color:var(--mut);font-size:14.5px}
+footer ul{list-style:none}
+footer li a{text-decoration:none;border-bottom:1px dashed rgba(160,175,255,.3)}
+footer li a:hover{color:var(--neb2)}
+footer h5{font-size:16px;margin-bottom:10px}
+.credit{text-align:center;margin-top:40px;color:var(--mut);font-size:14px}.credit b{color:#fff}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rot{from{background-position-x:0}to{background-position-x:-200%}}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.08)}}
+@keyframes sunp{50%{filter:brightness(1.12) saturate(1.1)}}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes comet{0%{transform:translate(0,0) rotate(-25deg);opacity:0}5%{opacity:1}60%{opacity:1}100%{transform:translate(-140vw,60vh) rotate(-25deg);opacity:0}}
+
+@media (max-width:980px){
+ .nav ul{display:none;position:absolute;top:64px;right:0;left:0;flex-direction:column;background:rgba(8,10,24,.96);border:1px solid var(--line);border-radius:20px;padding:10px}
+ .nav ul.open{display:flex}.burger{display:block}
+ .planet-sec .wrap,#sun .wrap,.calcs,.stars-wrap,footer .wrap{grid-template-columns:1fr}
+ .pstage{max-width:440px;margin:0 auto;width:100%}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cres{grid-template-columns:repeat(2,1fr)}
+ .dw,.smalls{grid-template-columns:1fr 1fr}
+ .pnav{left:8px}
+ .tl .ln,.tl .rocket{right:16px}
+ .ev{grid-template-columns:40px 1fr}
+ .ev .dot{grid-column:1;margin:0}
+ .ev:nth-child(odd) .c,.ev:nth-child(even) .c{grid-column:2;transform:translateY(40px)}
+ .qo{grid-template-columns:1fr}
+ .sunbig{left:-40vw;width:110vw;top:30%;opacity:.7}
+ .track .pp span{font-size:11px}
+ .track .pp:nth-child(even) span{margin-top:34px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ev .c,.planet-sec .globe{opacity:1!important;transform:none!important}}
+/* ===== بنية الكوكب (تعديل) ===== */
+.gw{position:relative;width:66%;aspect-ratio:1;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1.3s}
+.planet-sec .gw{opacity:0;transform:scale(.55) translateX(-80px)}
+.planet-sec.in .gw{opacity:1;transform:none}
+.gw .globe{position:absolute;inset:0;width:100%;overflow:hidden;animation:none;background:none;transform:none;opacity:1;z-index:2}
+.planet-sec .gw .globe{opacity:1;transform:none}
+.gw .tex,.gw .clouds{position:absolute;inset:-22%;background-repeat:repeat-x;background-size:auto 100%;animation:rot2 var(--spd,40s) linear infinite;transform:rotate(var(--tilt,0deg))}
+.gw .clouds{animation-duration:var(--cspd,30s);opacity:.9}
+.gw .tex.rev{animation-direction:reverse}
+.gw .globe::before,.gw .globe::after{z-index:3}
+.rb{position:absolute;inset:0;transform:rotate(var(--rt,0deg));pointer-events:none}
+.rb.back{z-index:1}.rb.front{z-index:4}
+.rb .rg{position:absolute;left:-62%;width:224%;top:50%;height:52%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 55%,rgba(210,180,130,.45) 56.5%,rgba(170,140,95,.2) 61%,rgba(240,220,170,.75) 64%,rgba(225,200,150,.55) 70%,rgba(120,100,70,.15) 72%,rgba(230,210,165,.6) 75%,rgba(200,180,140,.3) 82%,transparent 84%)}
+.rb.front .rg{clip-path:inset(50% 0 0 0)}
+.rb .rg.thin{background:radial-gradient(closest-side,transparent 70%,rgba(170,230,255,.45) 71%,transparent 72.5%,transparent 76%,rgba(170,230,255,.3) 77%,transparent 78%)}
+@keyframes rot2{from{background-position-x:0}to{background-position-x:calc(var(--tw,1000px) * -1)}}
+.ringshade{position:absolute;inset:0;border-radius:50%;z-index:5;pointer-events:none}
+@media (max-width:980px){
+ .sunbig{top:22%;opacity:.45}
+ .gw{width:54%}
+ .track .pp em{display:none}
+ .track .pp:nth-child(3) span,.track .pp:nth-child(4) span,.track .pp:nth-child(6) span{display:none}
+ .track .pp:nth-child(even) span{margin-top:6px}
+ .szrow{padding-right:150px}
+ .sizes .sunedge{right:-1871px}
+}
