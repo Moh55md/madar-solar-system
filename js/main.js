@@ -119,11 +119,11 @@ const track=$('#track');
 P.forEach((p,i)=>track.insertAdjacentHTML('beforeend',`<div class="pp" style="right:${4+lp(p.au)*92}%;--c:${p.glow}"><i></i><span>${p.name}</span><em>${LT[i]<60?fmt(LT[i],1)+' د':fmt(LT[i]/60,1)+' س'}</em></div>`));
 let beamRun=false;
 $('#beamGo').onclick=()=>{if(beamRun)return;beamRun=true;const ph=$('#photon'),pps=$$('.track .pp');pps.forEach(e=>e.classList.remove('hit'));ph.style.opacity=1;const t0=performance.now(),ACC=600;
- (function f(now){const realMin=(now-t0)/1000*ACC/60;
+ (function f(){const now=performance.now();const realMin=Math.max(0,(now-t0)/1000*ACC/60);
   let k=LT.findIndex(v=>v>realMin);let frac;if(k===-1){frac=1}else{const a=k?LT[k-1]:0,b=LT[k];const pa=k?lp(P[k-1].au):0,pb=lp(P[k].au);frac=pa+(pb-pa)*(realMin-a)/(b-a)}
   ph.style.right=(4+frac*92)+'%';LT.forEach((v,i)=>{if(realMin>=v)pps[i].classList.add('hit')});
   $('#beamT').textContent=realMin<60?fmt(realMin,1)+' دقيقة':fmt(Math.floor(realMin/60))+' س '+fmt(Math.floor(realMin%60))+' د';
-  if(realMin<LT[7])requestAnimationFrame(f);else{beamRun=false;$('#beamT').textContent='4 ساعات و10 دقائق، وصلنا نبتون!'}})(t0)};
+  if(realMin<LT[7])requestAnimationFrame(f);else{beamRun=false;$('#beamT').textContent='4 ساعات و10 دقائق، وصلنا نبتون!'}})()};
 
 /* ========== الحاسبات ========== */
 const extra=[{name:'القمر',tex:'moon',grav:.166},{name:'بلوتو',tex:'pluto',grav:.063}];
